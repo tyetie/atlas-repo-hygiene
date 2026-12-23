@@ -1,0 +1,35 @@
+# Compliant, sanitized reference Compose fixture for atlas-repo-hygiene.
+services:
+  db:
+    image: postgres:16.4-alpine
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      POSTGRES_DB: atlas
+      POSTGRES_USER: ${POSTGRES_USER:?required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-atlas}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    image: ghcr.io/example/atlas-app:1.2.3
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      PUBLIC_API_HOST: api.example.com
+      WEBHOOK_URL: ${ALERT_WEBHOOK_URL:?required}
+      API_TOKEN: ${ATLAS_API_TOKEN:?required}
+    ports:
+      - "127.0.0.1:8080:8080"

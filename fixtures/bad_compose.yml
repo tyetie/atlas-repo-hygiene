@@ -1,0 +1,13 @@
+# Intentionally non-compliant, sanitized fixture for atlas-repo-hygiene tests.
+# All values below are synthetic placeholders and do not represent real secrets.
+services:
+  db:
+    image: postgres:latest
+    environment:
+      POSTGRES_DB: atlas_test
+      DB_HOST: 192.168.10.42
+      INTERNAL_API_URL: http://10.20.30.40:8080
+      TAILNET_IP: 100.64.12.34
+      TAILNET_HOST: atlas-node.tail12345.ts.net
+      ALERT_WEBHOOK_URL: https://discord.com/api/webhooks/100000000000000001/synthetic_placeholder_webhook_token_0000
+      API_TOKEN: synthetic_test_token_value_1234567890abcdef

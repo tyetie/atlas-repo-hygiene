@@ -1,0 +1,28 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+        exclude: ^fixtures/bad_compose\.yml$
+      - id: check-added-large-files
+      - id: detect-private-key
+
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.8.3
+    hooks:
+      - id: bandit
+        args: ["-r", "guard", "-ll"]
+        pass_filenames: false
+
+  - repo: local
+    hooks:
+      - id: atlas-repo-hygiene
+        name: atlas-repo-hygiene
+        language: system
+        entry: >-
+          bash -c 'args=(); for f in "$@"; do args+=(--path "$f"); done;
+          exec python3 -m guard.cli --strict "${args[@]}"' --
+        exclude: ^(fixtures/bad_compose\.yml|tests/)
+        types: [text]
